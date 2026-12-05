@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>SisKom Lab – Media Pembelajaran Sistem Komputer</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light;
+--bg:#f4f7f9;--card:#ffffff;--ink:#14212b;--mut:#566774;--line:#d6dfe5;--pri:#0f7b8a;--pi:#ffffff;--ok:#1b8a4b;--bad:#c2392b;--acc:#e8a33d;--soft:#e3f2f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#0e161c;--card:#17222b;--ink:#e8eff4;--mut:#9fb0bc;--line:#2a3a46;--pri:#3cb7c6;--pi:#06222a;--ok:#4cc57e;--bad:#ff7a6b;--acc:#f0b85a;--soft:#16323a}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#0e161c;--card:#17222b;--ink:#e8eff4;--mut:#9fb0bc;--line:#2a3a46;--pri:#3cb7c6;--pi:#06222a;--ok:#4cc57e;--bad:#ff7a6b;--acc:#f0b85a;--soft:#16323a}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 48px}
+h1{font-size:1.55rem;margin:.2rem 0}h2{font-size:1.2rem;margin:.2rem 0 .6rem}
+.sub{color:var(--mut);margin:0 0 14px}
+nav{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}
+nav button{flex:1 1 auto;padding:10px 12px;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:10px;font:inherit;font-weight:600;cursor:pointer}
+nav button[aria-selected="true"]{background:var(--pri);color:var(--pi);border-color:var(--pri)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{padding:8px 12px;border-radius:999px;border:1px solid var(--line);background:var(--soft);color:var(--ink);cursor:pointer;font:inherit}
+.chip.on{background:var(--pri);color:var(--pi);border-color:var(--pri)}
+.btn{padding:10px 16px;border-radius:10px;border:1px solid var(--pri);background:var(--pri);color:var(--pi);font:inherit;font-weight:600;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--pri)}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.tag{display:inline-block;padding:2px 10px;border-radius:999px;background:var(--acc);color:#1b1305;font-size:.8rem;font-weight:700}
+.big{font-size:1.4rem;font-weight:700;margin:6px 0}
+.fb{min-height:1.6em;margin-top:10px;font-weight:600}.ok{color:var(--ok)}.bad{color:var(--bad)}
+.reg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.reg div{border:1px solid var(--line);border-radius:10px;padding:8px;text-align:center;background:var(--soft)}
+.reg b{display:block;font-size:1.3rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left}th{background:var(--soft)}
+tr.pc td{background:var(--acc);color:#1b1305;font-weight:700}
+.ph{display:flex;gap:6px;margin:8px 0}.ph span{flex:1;text-align:center;padding:6px;border:1px solid var(--line);border-radius:8px;color:var(--mut)}
+.ph span.on{background:var(--pri);color:var(--pi);border-color:var(--pri);font-weight:700}
+pre{white-space:pre-wrap;background:var(--soft);padding:10px;border-radius:10px;min-height:80px;margin:8px 0;font:.88rem/1.5 ui-monospace,Consolas,monospace}
+.layer{padding:10px 14px;margin:6px 0;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--mut);font-weight:600}
+.layer.on{border-color:var(--pri);background:var(--soft);color:var(--ink)}
+.opt{display:block;width:100%;text-align:left;margin:6px 0;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);font:inherit;cursor:pointer}
+.opt.right{border-color:var(--ok);background:var(--soft)}.opt.wrong{border-color:var(--bad)}
+input[type=number]{width:70px;padding:6px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);font:inherit}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<span class="tag">Informatika · Fase E · Kelas X SMK</span>
+<h1>SisKom Lab</h1>
+<p class="sub">Media interaktif Sistem Komputer: kenali komponen, ikuti kerja CPU langkah demi langkah, dan pahami peran sistem operasi.</p>
+<nav role="tablist" id="nav"></nav>
+
+<section id="t0" class="card"></section>
+<section id="t1" class="card hide"></section>
+<section id="t2" class="card hide"></section>
+<section id="t3" class="card hide"></section>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+const TABS=["1 · Komponen","2 · Simulasi CPU","3 · Peran OS","4 · Kuis"];
+const nav=$("nav");
+TABS.forEach((t,i)=>{const b=document.createElement("button");b.textContent=t;b.setAttribute("role","tab");b.setAttribute("aria-selected",i===0);b.onclick=()=>show(i);nav.appendChild(b)});
+function show(k){[...nav.children].forEach((b,i)=>b.setAttribute("aria-selected",i===k));for(let i=0;i<4;i++)$("t"+i).classList.toggle("hide",i!==k)}
+
+/* ---------- 1. Komponen ---------- */
+const COMP=[
+["Keyboard","Input","Mengubah tekanan tombol menjadi kode karakter digital."],
+["Mouse","Input","Mengirim posisi dan klik penunjuk ke komputer."],
+["Mikrofon","Input","Mengubah suara menjadi sinyal digital."],
+["Pemindai (scanner)","Input","Mengubah dokumen fisik menjadi citra digital."],
+["CPU","Proses","Menjalankan instruksi: ambil, artikan, lalu eksekusi."],
+["RAM","Proses","Memori utama yang bersifat sementara. Menyimpan program dan data yang sedang dipakai CPU, dan isinya hilang saat daya mati."],
+["GPU","Proses","Memproses grafis dan perhitungan paralel untuk gambar, video, dan gim."],
+["SSD","Penyimpanan","Menyimpan berkas dan program secara permanen, dan lebih cepat daripada HDD."],
+["Flashdisk","Penyimpanan","Penyimpanan permanen portabel yang dapat dipindahkan antar komputer."],
+["Monitor","Output","Menampilkan hasil pengolahan sebagai gambar dan teks."],
+["Speaker","Output","Mengubah sinyal digital menjadi suara."],
+["Printer","Output","Mencetak hasil pengolahan ke kertas."]];
+const CATS=["Input","Proses","Output","Penyimpanan"];
+let order=[],qi=0,sc=0,done=false,busy=false;
+function initComp(){
+$("t0").innerHTML=`<h2>Kenali komponen</h2><p class="sub">Ketuk komponen untuk membaca fungsinya, lalu uji dirimu.</p>
+<div class="chips" id="chips"></div><p id="info" class="big"></p><p id="infod"></p>
+<hr style="border:0;border-top:1px solid var(--line);margin:16px 0">
+<h2>Tantangan: masuk kategori mana?</h2><div class="row"><span>Skor: <b id="sc">0</b>/<span id="tot">12</span></span><button class="btn ghost" onclick="startQ()">Mulai ulang</button></div>
+<p class="big" id="qc"></p><div class="row" id="cats"></div><div class="fb" id="fb1" aria-live="polite"></div>`;
+COMP.forEach((c,i)=>{const b=document.createElement("button");b.className="chip";b.textContent=c[0];b.onclick=()=>{[...$("chips").children].forEach(x=>x.classList.remove("on"));b.classList.add("on");$("info").textContent=c[0]+" · "+c[1];$("infod").textContent=c[2]};$("chips").appendChild(b)});
+CATS.forEach(k=>{const b=document.createElement("button");b.className="btn";b.textContent=k;b.onclick=()=>ans(k);$("cats").appendChild(b)});
+startQ()}
+function startQ(){busy=false;order=COMP.map((_,i)=>i).sort(()=>Math.random()-.5);qi=0;sc=0;done=false;nextQ()}
+function nextQ(){busy=false;$("sc").textContent=sc;$("fb1").textContent="";if(qi>=order.length){$("qc").textContent="Selesai! Skor akhir "+sc+" dari "+order.length+".";done=true;return}$("qc").textContent=COMP[order[qi]][0]}
+function ans(k){if(done||busy)return;busy=true;const c=COMP[order[qi]];const f=$("fb1");if(k===c[1]){sc++;f.className="fb ok";f.textContent="Benar! "+c[2]}else{f.className="fb bad";f.textContent="Belum tepat. "+c[0]+" termasuk "+c[1]+". "+c[2]}$("sc").textContent=sc;qi++;setTimeout(nextQ,2600)}
+
+/* ---------- 2. Simulasi CPU ---------- */
+let mem,pc,ir,acc,ph,halted,log,timer;
+function resetCPU(){clearInterval(timer);mem={0:["LOAD",10],1:["ADD",11],2:["STORE",12],3:["HALT",0],10:+$("m10").value||0,11:+$("m11").value||0,12:0};pc=0;ir="–";acc=0;ph=-1;halted=false;log=["Siap. PC menunjuk alamat 0. Tekan “Langkah”."];drawCPU()}
+function initCPU(){
+$("t1").innerHTML=`<h2>Simulasi siklus Fetch–Decode–Execute</h2><p class="sub">Program: ambil isi alamat 10, tambahkan isi alamat 11, simpan hasilnya di alamat 12. Ubah data lalu reset.</p>
+<div class="row">Data alamat 10: <input type="number" id="m10" value="5"> Data alamat 11: <input type="number" id="m11" value="3"> <button class="btn ghost" onclick="resetCPU()">Reset</button></div>
+<div class="ph" id="ph"></div><div class="reg"><div>PC<b id="rpc"></b></div><div>IR<b id="rir"></b></div><div>ACC<b id="racc"></b></div></div>
+<table id="mt"></table><pre id="lg"></pre>
+<div class="row"><button class="btn" onclick="step()">Langkah ▸</button><button class="btn ghost" onclick="auto()">Jalankan otomatis</button></div>`;
+resetCPU()}
+function drawCPU(){
+$("ph").innerHTML=["Fetch (ambil)","Decode (artikan)","Execute (jalankan)"].map((n,i)=>`<span class="${i===ph?"on":""}">${n}</span>`).join("");
+$("rpc").textContent=pc;$("rir").textContent=Array.isArray(ir)?ir[0]+" "+ir[1]:ir;$("racc").textContent=acc;
+let h="<tr><th>Alamat</th><th>Isi</th><th>Keterangan</th></tr>";
+[0,1,2,3,10,11,12].forEach(a=>{const v=mem[a];h+=`<tr class="${a===pc&&!halted&&a<10?"pc":""}"><td>${a}</td><td>${Array.isArray(v)?v[0]+" "+v[1]:v}</td><td>${a<10?"Instruksi":"Data"}</td></tr>`});
+$("mt").innerHTML=h;$("lg").textContent=log.slice(-6).join("\n")}
+function step(){if(halted){log.push("Program berhenti (HALT). Tekan Reset untuk mengulang.");drawCPU();return}
+ph=(ph+1)%3;
+if(ph===0){ir=mem[pc];log.push("FETCH: ambil instruksi di alamat "+pc+" → IR = "+ir[0]+" "+ir[1]+"; PC naik menjadi "+(pc+1));pc++}
+else if(ph===1){log.push("DECODE: unit kendali mengartikan "+ir[0]+(ir[0]==="HALT"?" (berhenti)":" dengan operan alamat "+ir[1]))}
+else{const[o,a]=ir;if(o==="LOAD"){acc=mem[a];log.push("EXECUTE: ACC ← isi alamat "+a+" = "+acc)}
+else if(o==="ADD"){log.push("EXECUTE: ALU menghitung "+acc+" + "+mem[a]+" = "+(acc+mem[a]));acc+=mem[a]}
+else if(o==="STORE"){mem[a]=acc;log.push("EXECUTE: simpan ACC ("+acc+") ke alamat "+a)}
+else{halted=true;log.push("EXECUTE: HALT. Hasil di alamat 12 = "+mem[12])}}
+drawCPU()}
+function auto(){clearInterval(timer);timer=setInterval(()=>{step();if(halted)clearInterval(timer)},900)}
+
+/* ---------- 3. Peran OS ---------- */
+const LAY=["Pengguna","Aplikasi","Sistem Operasi","Driver","Perangkat Keras"];
+const SKN={
+"Membuka berkas dokumen":[[0,"Pengguna mengeklik dua kali berkas laporan.docx."],[1,"Aplikasi pengolah kata meminta OS membuka berkas itu (system call)."],[2,"OS mencari lokasi berkas lewat manajemen berkas dan menyiapkan ruang di RAM lewat manajemen memori."],[3,"Driver penyimpanan menerjemahkan perintah OS menjadi perintah khusus SSD."],[4,"SSD membaca data, lalu data dikirim ke RAM untuk diproses CPU."],[2,"OS menyerahkan data ke aplikasi."],[1,"Aplikasi menyusun tampilan dokumen."],[0,"Pengguna melihat dokumen terbuka di layar."]],
+"Mencetak dokumen":[[0,"Pengguna menekan Print."],[1,"Aplikasi mengirim data dokumen ke OS."],[2,"OS memasukkan pekerjaan ke antrean cetak (spooler) dan menjadwalkannya."],[3,"Driver printer mengubah data ke bahasa yang dipahami printer."],[4,"Printer mencetak kertas."],[2,"OS menerima status selesai."],[0,"Pengguna menerima hasil cetak."]],
+"Dua aplikasi sekaligus":[[0,"Pengguna membuka peramban dan pemutar musik."],[1,"Kedua aplikasi meminta waktu CPU dan ruang RAM."],[2,"Manajemen proses: OS membagi waktu CPU bergantian dengan sangat cepat (multitasking)."],[2,"Manajemen memori: OS memberi area RAM terpisah agar kedua aplikasi tidak saling menimpa."],[3,"Driver audio meneruskan data musik dari OS."],[4,"Speaker mengeluarkan suara sementara layar menampilkan peramban."]]};
+let sk,si;
+function initOS(){
+$("t2").innerHTML=`<h2>Perjalanan sebuah perintah</h2><p class="sub">Pilih skenario, lalu ikuti peran sistem operasi sebagai penghubung pengguna, perangkat lunak, dan perangkat keras.</p>
+<div class="chips" id="sk"></div><div id="lay" style="margin-top:12px"></div><p class="big" id="ost"></p><div class="row"><button class="btn" onclick="osNext()">Langkah berikutnya ▸</button><button class="btn ghost" onclick="pick(sk)">Ulangi</button></div>`;
+Object.keys(SKN).forEach(k=>{const b=document.createElement("button");b.className="chip";b.textContent=k;b.onclick=()=>pick(k);$("sk").appendChild(b)});
+pick("Membuka berkas dokumen")}
+function pick(k){sk=k;si=-1;[...$("sk").children].forEach(b=>b.classList.toggle("on",b.textContent===k));osNext()}
+function osNext(){if(si<SKN[sk].length-1)si++;const s=SKN[sk][si];
+$("lay").innerHTML=LAY.map((n,i)=>`<div class="layer ${i===s[0]?"on":""}">${n}</div>`).join("");
+$("ost").textContent="Langkah "+(si+1)+"/"+SKN[sk].length+": "+s[1]}
+
+/* ---------- 4. Kuis ---------- */
+const Q=[
+["Urutan siklus instruksi CPU yang benar adalah …",["Execute – Fetch – Decode","Fetch – Decode – Execute","Decode – Execute – Fetch","Fetch – Execute – Decode"],1,"CPU mengambil (fetch), mengartikan (decode), lalu menjalankan (execute) instruksi."],
+["Data pada RAM saat komputer dimatikan akan …",["Tersimpan permanen","Pindah ke CPU","Hilang karena RAM bersifat sementara","Pindah ke monitor"],2,"RAM adalah memori sementara (volatile)."],
+["Fungsi utama sistem operasi adalah …",["Mengedit foto","Mengelola sumber daya dan menjadi penghubung pengguna dengan perangkat keras","Mengubah suara menjadi sinyal","Mencetak dokumen"],1,"OS mengelola proses, memori, berkas, dan perangkat."],
+["Perangkat lunak yang membuat OS dapat berkomunikasi dengan printer tertentu disebut …",["Driver","Kompiler","Browser","Antivirus"],0,"Driver menerjemahkan perintah OS menjadi perintah khusus perangkat."],
+["Komputer terasa lambat saat banyak aplikasi terbuka dan RAM penuh. Solusi paling tepat adalah …",["Mengganti monitor","Menutup aplikasi tidak perlu atau menambah RAM","Mengganti keyboard","Membersihkan layar"],1,"RAM penuh membuat OS memakai penyimpanan sebagai memori tambahan yang jauh lebih lambat."]];
+let qn=0,qs=0,lock=false;
+function initQuiz(){qn=0;qs=0;drawQ()}
+function drawQ(){const t=$("t3");lock=false;
+if(qn>=Q.length){t.innerHTML=`<h2>Hasil kuis</h2><p class="big">Skor: ${qs} dari ${Q.length}</p><p>${qs>=4?"Bagus! Kamu siap lanjut ke LKPD 2.":"Ulangi tab 1 sampai 3, lalu coba lagi."}</p><button class="btn" onclick="initQuiz()">Ulangi kuis</button>`;return}
+const q=Q[qn];t.innerHTML=`<h2>Kuis ${qn+1}/${Q.length}</h2><p class="big">${q[0]}</p>`+q[1].map((o,i)=>`<button class="opt" onclick="pickA(${i},this)">${o}</button>`).join("")+`<div class="fb" id="fb4" aria-live="polite"></div>`}
+function pickA(i,el){if(lock)return;lock=true;const q=Q[qn];const bs=[...document.querySelectorAll("#t3 .opt")];bs[q[2]].classList.add("right");
+if(i===q[2]){qs++;$("fb4").className="fb ok";$("fb4").textContent="Benar! "+q[3]}else{el.classList.add("wrong");$("fb4").className="fb bad";$("fb4").textContent="Belum tepat. "+q[3]}
+const n=document.createElement("button");n.className="btn";n.style.marginTop="10px";n.textContent=qn===Q.length-1?"Lihat hasil":"Soal berikutnya ▸";n.onclick=()=>{qn++;drawQ()};$("t3").appendChild(n)}
+
+initComp();initCPU();initOS();initQuiz();
+</script>
+</body>
+</html>
